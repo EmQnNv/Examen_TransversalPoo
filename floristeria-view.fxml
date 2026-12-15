@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox spacing="20.0" xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.duoc.floristeriayvivero.Controller.FlorestController">
+
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <!-- Panel Izquierdo: Formulario -->
+    <VBox spacing="10.0" prefWidth="370">
+        <Label text="FLORISTERÍA Y VIVERO" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <Label fx:id="lblModo" text="Modo: Nueva Planta" style="-fx-text-fill: #2e7d32; -fx-font-weight: bold;"/>
+
+        <!-- Banner rojo inline para retroalimentación visual de errores -->
+        <Label fx:id="lblMensajeError" wrapText="true" visible="false" managed="false"
+               style="-fx-background-color: #ffebee; -fx-border-color: #d32f2f; -fx-border-radius: 4; -fx-padding: 8; -fx-text-fill: #b71c1c; -fx-font-size: 11.5px;"/>
+
+        <GridPane hgap="10" vgap="8">
+            <Label text="Categoría:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <ComboBox fx:id="cmbCategoria" prefWidth="205" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtDescripcion" promptText="Ej: Limonero Sutil" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Altura (cm):" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtAlturaCm" promptText="Ej: 120.5" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Precio ($):" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <TextField fx:id="txtPrecio" promptText="Ej: 14990" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+            <Label text="Maceta:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <CheckBox fx:id="chkTieneMaceta" text="Incluye maceta" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+            <Separator GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.columnSpan="2"/>
+
+            <!-- Sección Flor -->
+            <Label text="Tipo Flor:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+            <ComboBox fx:id="cmbTipoFlor" prefWidth="205" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+            <Label text="Aroma:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+            <CheckBox fx:id="chkEsPerfumada" text="Es perfumada" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+            <Separator GridPane.columnIndex="0" GridPane.rowIndex="8" GridPane.columnSpan="2"/>
+
+            <!-- Sección Arbusto -->
+            <Label text="Tipo Arbusto:" GridPane.columnIndex="0" GridPane.rowIndex="9"/>
+            <ComboBox fx:id="cmbTipoArbusto" prefWidth="205" GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+
+            <Label text="Espinas:" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+            <CheckBox fx:id="chkTieneEspinas" text="Tiene espinas" GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+
+            <Separator GridPane.columnIndex="0" GridPane.rowIndex="11" GridPane.columnSpan="2"/>
+
+            <!-- Sección Planta Frutal (Nuevo Modelo) -->
+            <Label text="Tipo Fruta:" GridPane.columnIndex="0" GridPane.rowIndex="12"/>
+            <ComboBox fx:id="cmbTipoFruta" prefWidth="205" GridPane.columnIndex="1" GridPane.rowIndex="12"/>
+
+            <Label text="Meses Cosecha (Int):" GridPane.columnIndex="0" GridPane.rowIndex="13"/>
+            <TextField fx:id="txtMesesCosecha" promptText="Ej: 12 (1 a 60)" GridPane.columnIndex="1" GridPane.rowIndex="13"/>
+
+            <Label text="Diám. Tronco (Dec):" GridPane.columnIndex="0" GridPane.rowIndex="14"/>
+            <TextField fx:id="txtDiametroTronco" promptText="Ej: 4.5 (cm)" GridPane.columnIndex="1" GridPane.rowIndex="14"/>
+
+            <Label text="Cosecha:" GridPane.columnIndex="0" GridPane.rowIndex="15"/>
+            <CheckBox fx:id="chkEnProduccion" text="Está en producción" GridPane.columnIndex="1" GridPane.rowIndex="15"/>
+        </GridPane>
+
+        <!-- Fila 1 de botones: CRUD principal -->
+        <HBox spacing="8.0">
+            <Button fx:id="btnCrear" text="Crear" onAction="#crearPlanta" prefWidth="112"/>
+            <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizarPlanta" disable="true" prefWidth="112"/>
+            <Button fx:id="btnLimpiar" text="Limpiar" onAction="#limpiarFormulario" prefWidth="112"/>
+        </HBox>
+
+        <!-- Fila 2 de botones: Acciones sobre la fila seleccionada en la tabla -->
+        <HBox spacing="8.0">
+            <Button fx:id="btnBuscarPorId" text="Consultar por ID (Oracle)" onAction="#consultarPlantaPorId"
+                    disable="true" prefWidth="232"
+                    style="-fx-background-color: #00838f; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarPlanta"
+                    disable="true" prefWidth="112"
+                    style="-fx-background-color: #c62828; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </VBox>
+
+    <!-- Panel Derecho: Tabla -->
+    <!-- Panel Derecho: Buscador, Tabla y Resumen -->
+    <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+        <Label text="Inventario de Plantas:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+        <!-- Barra de búsqueda y filtrado en tiempo real -->
+        <HBox spacing="8.0" alignment="CENTER_LEFT">
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar" promptText="Filtrar por descripción, detalle o ID..." HBox.hgrow="ALWAYS"/>
+            <Label text="Categoría:"/>
+            <ComboBox fx:id="cmbFiltroCategoria" prefWidth="145"/>
+            <Button fx:id="btnLimpiarFiltros" text="Limpiar filtros" onAction="#limpiarFiltros"/>
+        </HBox>
+
+        <TableView fx:id="tablePlantas" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+                <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="95"/>
+                <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="155"/>
+                <TableColumn fx:id="colAlturaCm" text="Altura (cm)" prefWidth="80"/>
+                <TableColumn fx:id="colPorte" text="Porte" prefWidth="75"/>
+                <TableColumn fx:id="colPrecio" text="Precio" prefWidth="75"/>
+                <TableColumn fx:id="colTieneMaceta" text="Maceta" prefWidth="60"/>
+                <TableColumn fx:id="colDetalle" text="Detalle" prefWidth="220"/>
+            </columns>
+        </TableView>
+
+        <!-- Barra inferior con estadísticas dinámicas del inventario filtrado -->
+        <HBox alignment="CENTER_RIGHT"
+              style="-fx-background-color: #f1f8e9; -fx-border-color: #c5e1a5; -fx-border-radius: 4; -fx-padding: 6 10 6 10;">
+            <Label fx:id="lblResumenInventario" text="Mostrando 0 plantas · Valor total: $0"
+                   style="-fx-font-weight: bold; -fx-text-fill: #33691e;"/>
+        </HBox>
+    </VBox>
+
+</HBox>
